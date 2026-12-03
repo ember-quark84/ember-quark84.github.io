@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伦埋电视_伦埋电视官网_伦埋电视原创视频平台</title>
+<meta name="description" content="伦埋电视官方网站，专注原创高清视频内容与创作者社区，深耕生活方式、城市探索与在地文化垂直领域，为用户提供值得信赖的精品内容与创作支持。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2a4a'/%3E%3Cpath d='M24 20l22 12-22 12z' fill='%2357e0c2'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0e1420;
+    --panel:#161f30;
+    --panel-2:#1c2739;
+    --line:rgba(255,255,255,.09);
+    --txt:#e8eef7;
+    --muted:#9aa9bf;
+    --acc:#57e0c2;
+    --acc-2:#4a8cff;
+    --warn:#ffcf5c;
+    --radius:16px;
+    --max:1180px;
+    --sticky:96px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--txt);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+  p{margin:0 0 1em}
+  ul{margin:0;padding:0;list-style:none}
+  section{scroll-margin-top:calc(var(--sticky) + 12px)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:.22em;
+    color:var(--acc);text-transform:uppercase;margin-bottom:10px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);background:transparent;color:var(--txt);
+    padding:10px 18px;border-radius:999px;font-size:14px;cursor:pointer;
+    transition:.22s;font-family:inherit;
+  }
+  .btn:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+  .btn-primary{background:var(--acc);color:#08211c;border-color:var(--acc);font-weight:700}
+  .btn-primary:hover{background:#7ef0d8;color:#04130f}
+  .btn-ghost{background:rgba(255,255,255,.04)}
+  .tag{
+    display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;
+    background:rgba(87,224,194,.12);color:var(--acc);border:1px solid rgba(87,224,194,.28);
+    margin-right:6px;white-space:nowrap;
+  }
+  .tag.b{background:rgba(74,140,255,.12);color:#8fb9ff;border-color:rgba(74,140,255,.3)}
+  .tag.w{background:rgba(255,207,92,.12);color:var(--warn);border-color:rgba(255,207,92,.3)}
+
+  /* ---- sticky header block ---- */
+  .top-anchor{position:sticky;top:0;z-index:60}
+  .notice{
+    background:linear-gradient(90deg,#123a34,#12233c 55%,#1a2b46);
+    border-bottom:1px solid var(--line);
+    font-size:13px;color:#d5e5f2;
+  }
+  .notice .wrap{display:flex;align-items:center;gap:12px;padding:8px 22px;flex-wrap:wrap}
+  .notice .dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px rgba(87,224,194,.18);flex:none}
+  .notice strong{color:var(--acc);font-weight:700}
+  .notice .sep{opacity:.4}
+  .notice-links{margin-left:auto;display:flex;gap:14px;font-size:12px;color:#a9c0d6}
+  .notice-links a:hover{color:var(--acc)}
+
+  header.site{
+    background:rgba(14,20,32,.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;gap:20px;padding:12px 22px;max-width:var(--max);margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;flex:none}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,#1b2a4a,#14332e);display:grid;place-items:center;border:1px solid rgba(87,224,194,.35)}
+  .brand-name{font-weight:800;font-size:18px;letter-spacing:.04em}
+  .brand-name small{display:block;font-size:10px;letter-spacing:.3em;color:var(--muted);font-weight:400}
+  nav.main{display:flex;gap:4px;margin-left:6px}
+  nav.main a{padding:7px 12px;border-radius:9px;font-size:14px;color:#c3d0e0;transition:.2s}
+  nav.main a:hover{background:rgba(87,224,194,.1);color:var(--acc)}
+  .nav-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .search{position:relative;display:flex;align-items:center}
+  .search input{
+    width:186px;padding:9px 34px 9px 13px;border-radius:999px;font-size:13px;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--txt);font-family:inherit;
+    outline:none;transition:.2s;
+  }
+  .search input:focus{border-color:var(--acc);width:220px}
+  .search .ico{position:absolute;right:11px;color:var(--muted);pointer-events:none;font-size:13px}
+  .search-feedback{
+    position:absolute;top:46px;right:0;width:270px;background:var(--panel-2);
+    border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;color:var(--muted);
+    display:none;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:70;
+  }
+  .search-feedback.on{display:block}
+  .search-feedback b{color:var(--acc)}
+  .burger{display:none;background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 11px;cursor:pointer;font-size:16px}
+  .mobile-panel{display:none;border-top:1px solid var(--line);background:var(--panel);padding:10px 22px 16px}
+  .mobile-panel.on{display:block}
+  .mobile-panel a{display:block;padding:9px 4px;font-size:14px;border-bottom:1px dashed var(--line)}
+  .mobile-panel a:last-child{border-bottom:0}
+
+  /* ---- hero ---- */
+  .hero{padding:52px 0 46px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(900px 420px at 78% 8%,rgba(74,140,255,.16),transparent 62%),
+               radial-gradient(700px 380px at 8% 80%,rgba(87,224,194,.12),transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:38px;align-items:center}
+  .hero h1{font-size:clamp(34px,4.6vw,54px);letter-spacing:.02em;margin-bottom:16px}
+  .hero h1 .hl{color:var(--acc)}
+  .hero-lead{font-size:16px;color:#c2cfe0;margin-bottom:18px;max-width:44ch}
+  .hero-intro{font-size:14px;color:var(--muted);border-left:2px solid rgba(87,224,194,.45);padding-left:14px;margin-bottom:22px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .hero-visual{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .hero-visual .badge{
+    position:absolute;left:16px;top:16px;background:rgba(6,14,20,.72);border:1px solid rgba(87,224,194,.4);
+    color:var(--acc);font-size:12px;padding:5px 12px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+  .hero-visual .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;
+    background:linear-gradient(to top,rgba(6,12,20,.92),rgba(6,12,20,0));
+  }
+  .hero-visual .cap h3{font-size:17px;margin-bottom:4px}
+  .hero-visual .cap p{font-size:12.5px;color:#a9bccf;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:520px}
+  .stat{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{display:block;font-size:24px;color:var(--acc);letter-spacing:.02em}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  /* ---- generic section ---- */
+  .sec{padding:60px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:30px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(23px,2.6vw,31px);margin:0}
+  .sec-head .sub{color:var(--muted);font-size:13.5px;max-width:52ch;margin-top:6px}
+  .section-no{font-size:12px;letter-spacing:.28em;color:rgba(255,255,255,.28);margin-bottom:6px}
+
+  /* ---- featured + video list ---- */
+  .split{display:grid;grid-template-columns:minmax(0,5.6fr) minmax(0,4.4fr);gap:28px;align-items:start}
+  .feature{
+    background:linear-gradient(180deg,var(--panel),rgba(22,31,48,.5));
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.28s;
+  }
+  .feature:hover{border-color:rgba(87,224,194,.4);transform:translateY(-4px)}
+  .feature .cover{position:relative;aspect-ratio:16/9;overflow:hidden}
+  .feature .cover img{width:100%;height:100%;object-fit:cover}
+  .play{
+    position:absolute;inset:0;display:grid;place-items:center;
+  }
+  .play i{
+    width:58px;height:58px;border-radius:50%;background:rgba(6,14,20,.62);
+    border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-style:normal;
+    color:#fff;font-size:19px;backdrop-filter:blur(4px);transition:.25s;
+  }
+  .feature:hover .play i{background:var(--acc);color:#05201a;border-color:var(--acc);transform:scale(1.07)}
+  .feature .body{padding:20px 22px 22px}
+  .feature .body h3{font-size:20px;margin-bottom:8px}
+  .feature .body p{font-size:14px;color:var(--muted)}
+  .meta-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+  .meta-row .author{display:flex;align-items:center;gap:7px;color:#c8d6e6}
+  .avatar{
+    width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:700;color:#06231d;background:linear-gradient(135deg,#57e0c2,#4a8cff);flex:none;
+  }
+  .avatar.p2{background:linear-gradient(135deg,#ffcf5c,#e8794a);color:#2b1600}
+  .avatar.p3{background:linear-gradient(135deg,#8fb9ff,#b07aff);color:#0b0a26}
+  .avatar.p4{background:linear-gradient(135deg,#7ef0d8,#3fb98f);color:#03241c}
+  .avatar.p5{background:linear-gradient(135deg,#ff9ec2,#ff6b8a);color:#2a0310}
+  .avatar.p6{background:linear-gradient(135deg,#c8f07a,#7fc94b);color:#152400}
+  .ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .op{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:#b9c8da;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .op:hover{border-color:var(--acc);color:var(--acc)}
+  .op.on{color:var(--acc);border-color:rgba(87,224,194,.5);background:rgba(87,224,194,.1)}
+  .op.on.like{color:#ffcf5c;border-color:rgba(255,207,92,.45);background:rgba(255,207,92,.1)}
+
+  .vlist{display:grid;gap:2px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.02)}
+  .vitem{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;
+    padding:16px 18px;border-bottom:1px solid var(--line);transition:.2s;
+  }
+  .vitem:last-child{border-bottom:0}
+  .vitem:hover{background:rgba(87,224,194,.055)}
+  .vitem h3{font-size:15px;margin:0 0 4px;font-weight:600}
+  .vitem .desc{font-size:12.8px;color:var(--muted);margin:0 0 7px}
+  .vitem .mini{display:flex;gap:14px;font-size:11.5px;color:#8ea1b8;flex-wrap:wrap}
+  .vitem .mini span::before{content:"·";margin-right:6px;color:rgba(255,255,255,.24)}
+  .vitem .mini span:first-child::before{content:"";margin:0}
+  .vnum{font-size:22px;font-weight:800;color:rgba(255,255,255,.13);font-variant-numeric:tabular-nums}
+  .mini-cover{width:88px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);flex:none}
+
+  /* ---- keywords / depth ---- */
+  .deep{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+  .deep .col{padding:24px 26px}
+  .deep .col:first-child{background:rgba(87,224,194,.05);border:1px solid rgba(87,224,194,.2);border-radius:var(--radius)}
+  .deep .col:last-child{background:rgba(74,140,255,.05);border:1px solid rgba(74,140,255,.2);border-radius:var(--radius)}
+  .deep h3{font-size:17px;color:var(--acc)}
+  .deep .col:last-child h3{color:#8fb9ff}
+  .deep p{font-size:14px;color:#c3d1e2}
+  .deep .cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .kv{display:grid;gap:10px;margin-top:8px}
+  .kv li{display:flex;gap:10px;font-size:13.5px;color:#c3d1e2}
+  .kv li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-top:9px;flex:none}
+  .deep .col:last-child .kv li::before{background:#4a8cff}
+
+  /* ---- topics / thematic ---- */
+  .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .topic{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;display:flex;flex-direction:column;transition:.25s;min-width:0;
+  }
+  .topic:hover{transform:translateY(-4px);border-color:rgba(74,140,255,.42)}
+  .topic .status{font-size:11.5px;color:var(--acc);letter-spacing:.1em;margin-bottom:10px}
+  .topic h3{font-size:18px;margin-bottom:8px}
+  .topic > p{font-size:13px;color:var(--muted)}
+  .topic ul{margin-top:auto;display:grid;gap:8px;padding-top:14px;border-top:1px dashed var(--line)}
+  .topic ul li{font-size:13px;color:#bfcfdf;display:flex;gap:8px}
+  .topic ul li span{color:rgba(87,224,194,.8);font-size:12px;flex:none}
+  .topic-cover{aspect-ratio:16/9;border-radius:10px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}
+
+  /* ---- authors ---- */
+  .authors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .author-card{
+    display:flex;gap:16px;background:rgba(255,255,255,.025);border:1px solid var(--line);
+    border-radius:var(--radius);padding:20px;transition:.25s;min-width:0;
+  }
+  .author-card:hover{border-color:rgba(87,224,194,.4);background:rgba(87,224,194,.04)}
+  .author-card .big-avatar{
+    width:56px;height:56px;border-radius:16px;flex:none;display:grid;place-items:center;
+    font-size:20px;font-weight:800;
+  }
+  .author-card h3{font-size:16px;margin:0 0 3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .author-card .field{font-size:12px;color:var(--acc);margin-bottom:8px}
+  .author-card .nums{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+  .author-card p{font-size:13px;color:#b9c8da;margin:0}
+  .author-card .link{margin-top:10px;font-size:12.5px;color:var(--acc);cursor:pointer;background:none;border:0;padding:0;font-family:inherit}
+
+  /* ---- reviews ---- */
+  .reviews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .review{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;
+    display:flex;flex-direction:column;gap:10px;min-width:0;
+  }
+  .review .who{display:flex;align-items:center;gap:10px}
+  .review .who b{font-size:13.5px}
+  .review .who small{color:var(--muted);font-size:11.5px}
+  .review p{font-size:13.5px;color:#c8d6e6;margin:0}
+  .stars{color:var(--warn);font-size:12px;letter-spacing:.14em}
+  .review .quote-mark{font-size:26px;line-height:1;color:rgba(87,224,194,.35);font-family:Georgia,serif}
+
+  /* ---- log ---- */
+  .log{display:grid;gap:0;border-left:2px solid rgba(87,224,194,.28);padding-left:22px;margin-left:6px}
+  .log-item{position:relative;padding:0 0 24px}
+  .log-item:last-child{padding-bottom:0}
+  .log-item::before{content:"";position:absolute;left:-29px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--panel);border:2px solid var(--acc)}
+  .log-item time{font-size:12px;color:var(--acc);letter-spacing:.08em}
+  .log-item h3{font-size:15.5px;margin:4px 0 4px}
+  .log-item p{font-size:13px;color:var(--muted);margin:0}
+
+  /* ---- faq ---- */
+  .faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  details{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 18px;overflow:hidden;
+  }
+  details[open]{border-color:rgba(87,224,194,.36);background:rgba(87,224,194,.045)}
+  summary{
+    cursor:pointer;padding:15px 0;font-size:14px;font-weight:600;list-style:none;
+    display:flex;justify-content:space-between;gap:12px;align-items:center;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--acc);font-size:18px;font-weight:400;flex:none}
+  details[open] summary::after{content:"−"}
+  details p{font-size:13px;color:var(--muted);margin:0 0 15px}
+
+  /* ---- partners ---- */
+  .partners{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .partner{
+    border:1px dashed var(--line);border-radius:12px;padding:18px 16px;text-align:center;
+    font-size:13.5px;color:#c3d1e2;background:rgba(255,255,255,.02);transition:.2s;
+  }
+  .partner:hover{border-color:var(--acc);color:var(--acc);border-style:solid}
+  .partner small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+
+  /* ---- cta submit ---- */
+  .cta{
+    background:linear-gradient(120deg,rgba(87,224,194,.12),rgba(74,140,255,.12));
+    border:1px solid rgba(87,224,194,.28);border-radius:20px;padding:34px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;
+  }
+  .cta h2{font-size:24px;margin-bottom:8px}
+  .cta p{font-size:13.5px;color:#bccbdc;margin:0;max-width:60ch}
+
+  /* ---- footer ---- */
+  footer.site{padding:52px 0 28px;border-top:1px solid var(--line);background:#0a1018}
+  .foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px;margin-bottom:34px}
+  .foot-grid h4{font-size:13px;letter-spacing:.12em;color:#c3d1e2;margin-bottom:12px}
+  .foot-grid li{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .foot-grid li a:hover{color:var(--acc)}
+  .foot-brand p{font-size:13px;color:var(--muted);max-width:34ch}
+  .foot-bottom{
+    border-top:1px solid var(--line);padding-top:20px;font-size:12px;color:#6f8098;
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+
+  /* ---- toast & modal ---- */
+  .toast{
+    position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);
+    background:#0b1a20;border:1px solid rgba(87,224,194,.5);color:var(--acc);
+    padding:11px 22px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;
+    transition:.3s;z-index:200;box-shadow:0 14px 40px rgba(0,0,0,.5);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(4,8,14,.78);backdrop-filter:blur(4px);
+    display:none;place-items:center;padding:20px;z-index:180;
+  }
+  .modal-mask.on{display:grid}
+  .modal{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;
+    max-width:480px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;
+  }
+  .modal h3{font-size:19px;margin-bottom:12px}
+  .modal p{font-size:13.5px;color:var(--muted)}
+  .modal .close{position:absolute;right:16px;top:14px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+  .modal .close:hover{color:var(--acc)}
+  .modal .field-row{display:grid;gap:10px;margin-top:14px}
+  .modal input,.modal textarea{
+    width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+    padding:10px 13px;color:var(--txt);font-family:inherit;font-size:13.5px;outline:none;
+  }
+  .modal input:focus,.modal textarea:focus{border-color:var(--acc)}
+  #toTop{
+    position:fixed;right:22px;bottom:24px;width:44px;height:44px;border-radius:50%;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--acc);cursor:pointer;
+    font-size:17px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:120;
+  }
+  #toTop.on{opacity:1;pointer-events:auto}
+  #toTop:hover{background:var(--acc);color:#04130f}
+
+  @media (max-width:960px){
+    .hero-grid,.split,.deep,.authors{grid-template-columns:minmax(0,1fr)}
+    .deep .cols2{grid-template-columns:minmax(0,1fr)}
+    .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cta{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:820px){
+    nav.main{display:none}
+    .burger{display:block}
+    .search input{width:140px}
+    .search input:focus{width:160px}
+    .reviews,.faq-grid{grid-template-columns:minmax(0,1fr)}
+    .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    .stats{grid-template-columns:minmax(0,1fr)}
+    .foot-grid{grid-template-columns:minmax(0,1fr)}
+    .vitem{grid-template-columns:minmax(0,1fr)}
+    .vnum{display:none}
+    .hero{padding:34px 0 30px}
+    .sec{padding:44px 0}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="top-anchor">
+  <div class="notice" role="status" aria-label="最新公告">
+    <div class="wrap">
+      <span class="dot" aria-hidden="true"></span>
+      <span><strong>官方发布</strong>：12 月「城市夜行记」专题上新 18 条高清原创视频，报名创作者扶持计划可获流量加权。</span>
+      <span class="sep">|</span>
+      <span>「伦埋电视创作大赛·冬季场」投稿通道已开启，上传作品即参与投票。</span>
+      <span class="notice-links">
+        <a href="#topics">看专题</a>
+        <a href="#cta">立即报名</a>
+      </span>
+    </div>
+  </div>
+  <header class="site">
+    <div class="nav-row">
+      <a class="brand" href="#top" aria-label="伦埋电视官方网站首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5l10 6.5-10 6.5z" fill="#57e0c2"/></svg>
+        </span>
+        <span class="brand-name">伦埋电视<small>LUNMAI TV</small></span>
+      </a>
+      <nav class="main" aria-label="主导航">
+        <a href="#featured">焦点</a>
+        <a href="#videos">视频</a>
+        <a href="#topics">专题</a>
+        <a href="#authors">创作者</a>
+        <a href="#reviews">口碑</a>
+        <a href="#log">企业动态</a>
+        <a href="#faq">帮助</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="搜索视频 / 创作者" aria-label="站内搜索">
+          <span class="ico" aria-hidden="true">⌕</span>
+          <div class="search-feedback" id="searchFeedback"></div>
+        </div>
+        <button class="btn btn-primary" id="submitBtn" type="button" style="padding:9px 16px;font-size:13px">投稿</button>
+        <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#featured">焦点内容</a>
+      <a href="#videos">精品视频</a>
+      <a href="#topics">专题企划</a>
+      <a href="#authors">创作者矩阵</a>
+      <a href="#reviews">用户口碑</a>
+      <a href="#log">企业动态</a>
+      <a href="#partners">合作品牌</a>
+      <a href="#faq">常见问题</a>
+    </div>
+  </header>
+</div>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">官方网站 · 原创高清视频平台</span>
+      <h1 id="heroTitle">伦埋电视<span class="hl">·</span>让真实的影像被看见</h1>
+      <p class="hero-lead">伦埋电视是深耕生活方式与城市影像的原创视频品牌，为创作者提供稳定的内容生态，为企业提供值得信赖的品牌影像服务。</p>
+      <p class="hero-intro">作为持续运营的垂直视频平台，我们坚持正版、高清、专业的内容标准，以用户至上的社区规则与匠心制作，陪伴每一位创作者成长。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#videos">观看精品内容</a>
+        <a class="btn btn-ghost" href="#authors">认识创作者</a>
+        <button class="btn btn-ghost" type="button" data-share="hero">分享官网</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="12680">0</b><span>原创高清视频（条）</span></div>
+        <div class="stat"><b data-count="3180">0</b><span>签约与合作创作者</span></div>
+        <div class="stat"><b data-count="96">0</b><span>用户口碑好评率（%）</span></div>
+      </div>
+    </div>
+    <figure class="hero-visual" style="margin:0">
+      <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2313243f'/%3E%3Cstop offset='1' stop-color='%232a1f3d'/%3E%3C/linearGradient%3E%3ClinearGradient id='glow' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2357e0c2'/%3E%3Cstop offset='1' stop-color='%234a8cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23sky)'/%3E%3Ccircle cx='600' cy='110' r='66' fill='%23ffcf5c' opacity='.55'/%3E%3Ccircle cx='600' cy='110' r='102' fill='%23ffcf5c' opacity='.12'/%3E%3Crect x='0' y='300' width='800' height='200' fill='%230b1220'/%3E%3Cpath d='M0 300L150 214L300 300L430 240L560 300L700 226L800 300Z' fill='%231a2a44'/%3E%3Cg fill='%23ffffff' opacity='.7'%3E%3Crect x='90' y='330' width='34' height='120'/%3E%3Crect x='140' y='356' width='26' height='94'/%3E%3Crect x='196' y='312' width='40' height='138'/%3E%3Crect x='262' y='348' width='24' height='102'/%3E%3Crect x='322' y='326' width='36' height='124'/%3E%3Crect x='486' y='342' width='28' height='108'/%3E%3Crect x='544' y='316' width='42' height='134'/%3E%3Crect x='618' y='350' width='26' height='100'/%3E%3Crect x='676' y='330' width='34' height='120'/%3E%3C/g%3E%3Cg fill='%2357e0c2' opacity='.85'%3E%3Crect x='98' y='358' width='7' height='7'/%3E%3Crect x='112' y='374' width='7' height='7'/%3E%3Crect x='204' y='340' width='7' height='7'/%3E%3Crect x='224' y='368' width='7' height='7'/%3E%3Crect x='330' y='352' width='7' height='7'/%3E%3Crect x='554' y='346' width='7' height='7'/%3E%3Crect x='572' y='372' width='7' height='7'/%3E%3Crect x='686' y='356' width='7' height='7'/%3E%3C/g%3E%3Cpath d='M0 420h800' stroke='url(%23glow)' stroke-width='2' opacity='.45'/%3E%3Cpath d='M60 500L260 420L470 500Z' fill='%2313262f'/%3E%3C/svg%3E" alt="伦埋电视品牌主视觉：夜色城市天际线与霓虹地平线" width="800" height="500" loading="eager">
+      <span class="badge">首播 · 城市夜行记 VOL.07</span>
+      <div class="cap">
+        <h3>夜色里的第三种城市</h3>
+        <p>伦埋电视原创 · 4K 高清 · 24 分钟纪录短片</p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section class="sec" id="featured" aria-labelledby="featuredTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">01 / 焦点</div>
+        <h2 id="featuredTitle">本周焦点：伦埋电视推荐的品质影像</h2>
+        <p class="sub">编辑团队从近期上线的原创作品中挑选，兼顾叙事深度与观看体验，展现平台的专业策展能力。</p>
+      </div>
+      <a class="btn btn-ghost" href="#videos">查看全部视频</a>
+    </div>
+    <div class="split">
+      <article class="feature">
+        <div class="cover">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231c3a3a'/%3E%3Cstop offset='1' stop-color='%23301f3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23g1)'/%3E%3Cpath d='M0 450V300c90-50 160 20 250-26s170-10 260 22 200-14 290 30v124Z' fill='%230f2226'/%3E%3Cg stroke='%2357e0c2' stroke-width='2' opacity='.5' fill='none'%3E%3Ccircle cx='610' cy='130' r='52'/%3E%3Ccircle cx='610' cy='130' r='82'/%3E%3C/g%3E%3Crect x='80' y='80' width='210' height='120' rx='10' fill='%2313262f' opacity='.9'/%3E%3Crect x='96' y='98' width='130' height='9' rx='4' fill='%2357e0c2' opacity='.8'/%3E%3Crect x='96' y='118' width='170' height='7' rx='3' fill='%23ffffff' opacity='.35'/%3E%3Crect x='96' y='134' width='150' height='7' rx='3' fill='%23ffffff' opacity='.25'/%3E%3Crect x='96' y='150' width='96' height='7' rx='3' fill='%23ffffff' opacity='.2'/%3E%3Cg fill='%23ffcf5c' opacity='.85'%3E%3Crect x='360' y='250' width='6' height='80'/%3E%3Crect x='400' y='222' width='6' height='108'/%3E%3Crect x='440' y='264' width='6' height='66'/%3E%3Crect x='480' y='210' width='6' height='120'/%3E%3C/g%3E%3C/svg%3E" alt="焦点视频《一城一昼夜：伦埋电视台镜头下的十二小时》封面" width="800" height="450" loading="lazy">
+          <div class="play"><i>▶</i></div>
+        </div>
+        <div class="body">
+          <span class="tag">编辑精选</span><span class="tag b">城市探索</span><span class="tag w">4K 高清</span>
+          <h3>一城一昼夜：镜头下的十二小时</h3>
+          <p>从凌晨四点的早餐铺到深夜十点的末班车，四位摄影师用一天时间记录同一座城市的不同呼吸。片长 32 分钟，含导演旁白版与无解说版。</p>
+          <div class="meta-row">
+            <span class="author"><span class="avatar">陈</span>陈叙白</span>
+            <span>视频编号 LM-2026-1201</span>
+            <span>上线 3 天</span>
+          </div>
+          <div class="meta-row">
+            <span>播放 18.4 万</span><span>点赞 9,120</span><span>收藏 4,308</span>
+          </div>
+          <div class="ops">
+            <button class="op like" data-like data-base="9120" type="button">♥ <span>9120</span></button>
+            <button class="op" data-fav data-base="4308" type="button">☆ 收藏 <span>4308</span></button>
+            <button class="op" type="button" data-comment="一城一昼夜">评论</button>
+            <button class="op" type="button" data-share="一城一昼夜">分享</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="vlist" aria-label="焦点推荐视频列表">
+        <div class="vitem">
+          <div>
+            <h3>深夜面馆的第七年：一碗汤的坚持</h3>
+            <p class="desc">跟随店主老周，看一家小面馆如何在城市更新中守住老味道。</p>
+            <div class="mini"><span>美食烹饪</span><span>林小满</span><span>播放 12.6 万</span><span>点赞 6,204</span><span>收藏 2,911</span></div>
+            <div class="ops"><button class="op like" data-like data-base="6204" type="button">♥ <span>6204</span></button><button class="op" type="button" data-share="深夜面馆的第七年">分享</button></div>
+          </div>
+          <div class="vnum">02</div>
+        </div>
+        <div class="vitem">
+          <div>
+            <h3>旧书店与它的守夜人</h3>
+            <p class="desc">一座开了二十六年的旧书店，藏着三代读者的借书卡。</p>
+            <div class="mini"><span>在地文化</span><span>周与野</span><span>播放 9.8 万</span><span>点赞 4,860</span><span>收藏 2,144</span></div>
+            <div class="ops"><button class="op like" data-like data-base="4860" type="button">♥ <span>4860</span></button><button class="op" type="button" data-share="旧书店与它的守夜人">分享</button></div>
+          </div>
+          <div class="vnum">03</div>
+        </div>
+        <div class="vitem">
+          <div>
+            <h3>在菜市场拍一整天的雨</h3>
+            <p class="desc">雨天限定企划，伦埋电视摄制组在菜市场蹲守十小时。</p>
+            <div class="mini"><span>日常记录</span><span>苏晚照</span><span>播放 7.2 万</span><span>点赞 3,502</span><span>收藏 1,668</span></div>
+            <div class="ops"><button class="op like" data-like data-base="3502" type="button">♥ <span>3502</span></button><button class="op" type="button" data-share="在菜市场拍一整天的雨">分享</button></div>
+          </div>
+          <div class="vnum">04</div>
+        </div>
+        <div class="vitem">
+          <div>
+            <h3>三十岁的第一次露营：装备清单公开</h3>
+            <p class="desc">从帐篷到炉具，一份真正能被复用的轻量化露营攻略。</p>
+            <div class="mini"><span>户外活动</span><span>顾行舟</span><span>播放 6.5 万</span><span>点赞 2,984</span><span>收藏 3,260</span></div>
+            <div class="ops"><button class="op like" data-like data-base="2984" type="button">♥ <span>2984</span></button><button class="op" type="button" data-share="三十岁的第一次露营">分享</button></div>
+          </div>
+          <div class="vnum">05</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEYWORD DEEP DIVE -->
+<section class="sec" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">02 / 品牌解析</div>
+        <h2 id="aboutTitle">关于伦埋电视：一个视频品牌官网的长期主义</h2>
+        <p class="sub">企业简介与关键词解析，帮助用户、创作者与合作方理解伦埋电视的内容方法论与运营标准。</p>
+      </div>
+    </div>
+    <div class="deep">
+      <div class="col">
+        <h3>伦埋电视是什么</h3>
+        <p>伦埋电视是一家以原创视频为核心的内容品牌，官方网站承载作品发布、创作者社区与品牌合作三大功能。我们不做信息的搬运者，而是把拍摄、剪辑、审核、分发的每一个环节都放在同一条品质标准之下：高清画质是底线，真实叙事是方法，长期陪伴是承诺。</p>
+        <p>平台自建立起坚持正版授权与原创署名，所有上线内容均由编辑团队逐条审核，形成可追溯的内容档案。对企业客户而言，伦埋电视提供从企划到投放的品牌影像服务；对个人创作者而言，这里是一个能够被看见、被讨论、被持续关注的社区。</p>
+        <ul class="kv">
+          <li>统一的高清与色彩规范，让作品在各类终端上保持稳定观感。</li>
+          <li>创作者成长体系，覆盖选题辅导、拍摄支持与流量扶持。</li>
+          <li>社区共治机制，评论、举报与投票共同维护内容生态。</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>为什么是“伦埋”这个关键词</h3>
+        <p>“伦埋电视”在用户搜索中常带有明确的内容期待：想看有秩序感、有人情味的影像。因此我们把关键词拆解为三层——伦，是伦理与秩序，代表内容审核的专业与克制；埋，是埋首与沉淀，代表创作需要时间投入；电视，则是大屏叙事的质感，代表我们对画幅、声音与节奏的追求。</p>
+        <p>这三层含义落到产品上，就是三条看得见的标准：每条视频必须标注作者与拍摄地；每个专题必须有完整的更新计划；每次社区活动必须公开规则与结果。我们不追逐短期热度，而是通过持续的专题运营，把关键词变成一种可以信赖的内容承诺。</p>
+        <ul class="kv">
+          <li>内容可追溯：视频编号、作者、上线时间全部公开。</li>
+          <li>运营可持续：专题按季度规划，扶持计划按年发布。</li>
+          <li>社区可参与：投票、投稿、报名入口长期开放。</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>伦埋电视的内容判断标准</h3>
+        <p>我们评估一条视频是否上线，主要看三件事：第一，它是否提供了具体的信息或真实的情感，而不是空泛的表达；第二，它是否尊重被拍摄者，获得清晰的授权；第三，它是否具备可复用的价值，能被后来的观众继续观看。这三条标准让伦埋电视在垂直领域保持稳定口碑。</p>
+        <p>编辑团队每月会做一次内容复盘，把播放、完播、收藏、评论质量放在一起看，而不是只看单条爆款。我们相信，一个视频品牌的官网不该只是作品陈列柜，它更应该是一份公开的编辑日志，让用户看到我们如何选择、如何取舍、如何改进。</p>
+      </div>
+      <div class="col">
+        <h3>面向创作者与企业分别意味着什么</h3>
+        <p>对创作者，伦埋电视提供的是可以预期的成长路径：新人期有选题库与拍摄指南，成长期有专题共创与联合署名，成熟期有品牌合作对接与线下放映。我们不会承诺一夜爆红，但会保证每一次投稿都收到明确反馈。</p>
+        <p>对企业，伦埋电视是一个讲得清故事的影像伙伴。从品牌故事片、产品纪实到员工访谈，我们更擅长把抽象的价值主张转化为可观看的日常细节。合作流程透明，素材版权清晰，交付标准写进合同，这也是越来越多企业把伦埋电视列为用户首选合作伙伴的原因。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec" id="videos" aria-labelledby="videosTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">03 / 精品内容</div>
+        <h2 id="videosTitle">伦埋电视精品视频：来自社区的真实创作</h2>
+        <p class="sub">以文字索引为主的内容列表，标注作者、标签与互动数据，方便快速浏览与筛选。</p>
+      </div>
+      <div class="ops" style="margin-top:0">
+        <button class="op on" type="button" data-filter="all">全部</button>
+        <button class="op" type="button" data-filter="城市探索">城市探索</button>
+        <button class="op" type="button" data-filter="人物访谈">人物访谈</button>
+        <button class="op" type="button" data-filter="实用技巧">实用技巧</button>
+      </div>
+    </div>
+
+    <div class="vlist" id="videoList">
+      <div class="vitem" data-tag="城市探索">
+        <div>
+          <h3>凌晨四点的批发市场，醒得最早的人</h3>
+          <p class="desc">跟拍三位摊主从进场到收摊的完整一天，记录城市供应链最前端的日常。</p>
+          <div class="mini"><span>城市探索</span><span>陈叙白</span><span>18:42</span><span>播放 15.2 万</span><span>点赞 7,806</span><span>收藏 3,412</span></div>
+          <div class="ops">
+            <button class="op like" data-like data-base="7806" type="button">♥ <span>7806</span></button>
+            <button class="op" data-fav data-base="3412" type="button">☆ 收藏 <span>3412</span></button>
+            <button class="op" type="button" data-comment="凌晨四点的批发市场">评论</button>
+          </div>
+        </div>
+        <div class="vnum">06</div>
+      </div>
+      <div class="vitem" data-tag="人物访谈">
+        <div>
+          <h3>对话手艺人老许：一把椅子的四十七道工序</h3>
+          <p class="desc">访谈加实拍，完整呈现榫卯结构的制作流程，适合慢速观看。</p>
+          <div class="mini"><span>人物访谈</span><span>周与野</span><span>26:10</span><span>播放 11.4 万</span><span>点赞 5,332</span><span>收藏 2,610</span></div>
+          <div class="ops">
+            <button class="op like" data-like data-base="5332" type="button">♥ <span>5332</span></button>
+            <button class="op" data-fav data-base="2610" type="button">☆ 收藏 <span>2610</span></button>
+            <button class="op" type="button" data-comment="对话手艺人老许">评论</button>
+          </div>
+        </div>
+        <div class="vnum">07</div>
+      </div>
+      <div class="vitem" data-tag="实用技巧">
+        <div>
+          <h3>手机拍出电影感：五个立刻能用的运镜</h3>
+          <p class="desc">伦埋电视摄制组整理的入门教程，含分镜示例与参数说明。</p>
+          <div class="mini"><span>实用技巧</span><span>苏晚照</span><span>12:08</span><span>播放 22.8 万</span><span>点赞 12,406</span><span>收藏 8,914</span></div>
+          <div class="ops">
+            <button class="op like" data-like data-base="12406" type="button">♥ <span>12406</span></button>
+            <button class="op" data-fav data-base="8914" type="button">☆ 收藏 <span>8914</span></button>
+            <button class="op" type="button" data-comment="手机拍出电影感">评论</button>
+          </div>
+        </div>
+        <div class="vnum">08</div>
+      </div>
+      <div class="vitem" data-tag="城市探索">
+        <div>
+          <h3>沿着河堤走二十公里，我看见了另一座城</h3>
+          <p class="desc">一镜到底的徒步记录，穿插沿岸居民的口述，声音设计克制。</p>
+          <div class="mini"><span>城市探索</span><span>顾行舟</span><span>41:25</span><span>播放 8.6 万</span><span>点赞 4,118</span><span>收藏 2,240</span></div>
+          <div class="ops">
+            <button class="op like" data-like data-base="4118" type="button">♥ <span>4118</span></button>
+            <button class="op" data-fav data-base="2240" type="button">☆ 收藏 <span>2240</span></button>
+            <button class="op" type="button" data-comment="沿着河堤走二十公里">评论</button>
+          </div>
+        </div>
+        <div class="vnum">09</div>
+      </div>
+      <div class="vitem" data-tag="实用技巧">
+        <div>
+          <h3>把家常菜拍成纪录片的布光方案</h3>
+          <p class="desc">三种低成本布光对照实验，附灯具清单与拍摄机位图。</p>
+          <div class="mini"><span>实用技巧</span><span>林小满</span><span>16:33</span><span>播放 9.1 万</span><span>点赞 4,526</span><span>收藏 3,806</span></div>
+          <div class="ops">
+            <button class="op like" data-like data-base="4526" type="button">♥ <span>4526</span></button>
+            <button class="op" data-fav data-base="3806" type="button">☆ 收藏 <span>3806</span></button>
+            <button class="op" type="button" data-comment="把家常菜拍成纪录片">评论</button>
+          </div>
+        </div>
+        <div class="vnum">10</div>
+      </div>
+      <div class="vitem" data-tag="人物访谈">
+        <div>
+          <h3>社区放映员老韩：我放了三十年电影</h3>
+          <p class="desc">伦埋电视年度人物访谈之一，讲述露天电影在社区里的变迁。</p>
+          <div class="mini"><span>人物访谈</span><span>陈叙白</span><span>29:04</span><span>播放 6.9 万</span><span>点赞 3,208</span><span>收藏 1,884</span></div>
+          <div class="ops">
+            <button class="op like" data-like data-base="3208" type="button">♥ <span>3208</span></button>
+            <button class="op" data-fav data-base="1884" type="button">☆ 收藏 <span>1884</span></button>
+            <button class="op" type="button" data-comment="社区放映员老韩">评论</button>
+          </div>
+        </div>
+        <div class="vnum">11</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="sec" id="topics" aria-labelledby="topicsTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">04 / 专题企划</div>
+        <h2 id="topicsTitle">伦埋电视专题：一个企划，多个视角</h2>
+        <p class="sub">平台按季度推出主题企划，所有专题公开更新状态与内容条目，欢迎创作者报名参与共创。</p>
+      </div>
+    </div>
+    <div class="topics">
+      <article class="topic">
+        <div class="topic-cover">
+          <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 338'%3E%3Cdefs%3E%3ClinearGradient id='t1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23142b3c'/%3E%3Cstop offset='1' stop-color='%23253a2c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='600' height='338' fill='url(%23t1)'/%3E%3Cg stroke='%2357e0c2' stroke-width='1.6' opacity='.5' fill='none'%3E%3Cpath d='M40 280h520'/%3E%3Cpath d='M120 280V150l60-40 60 40v130'/%3E%3Cpath d='M280 280V100l70 46 70-46v180'/%3E%3C/g%3E%3Ccircle cx='470' cy='90' r='30' fill='%23ffcf5c' opacity='.6'/%3E%3C/svg%3E" alt="专题《城市夜行记》封面：夜色中的街区轮廓与路灯" width="600" height="338" loading="lazy">
+        </div>
+        <div class="status">更新中 · 已上线 18 条</div>
+        <h3>城市夜行记 VOL.07</h3>
+        <p>在夜间重新认识我们熟悉的街区，记录灯亮之后仍然工作、行走与相遇的人。</p>
+        <ul>
+          <li><span>01</span>末班地铁里的三种睡姿</li>
+          <li><span>02</span>便利店夜班店员的一千个夜晚</li>
+          <li><span>03</span>夜跑者路线图：沿江十四公里</li>
+        </ul>
+      </article>
+      <article class="topic">
+        <div class="status">筹备中 · 报名开放</div>
+        <h3>手作的十二种时间</h3>
+        <p>走进木作、陶艺、织染等手艺人的工作室，看他们如何与时间相处，展示匠心的具体形态。</p>
+        <ul>
+          <li><span>01</span>一把椅子的四十七道工序</li>
+          <li><span>02</span>陶轮上的三分钟与三十年</li>
+          <li><span>03</span>植物染：从草木到布匹</li>
+        </ul>
+      </article>
+      <article class="topic">
+        <div class="status">长期企划 · 每月更新</div>
+        <h3>小城来信</h3>
+        <p>由在地创作者拍摄自己生活的小城，用第一人称讲述，保持真实与温暖，不做滤镜式美化。</p>
+        <ul>
+          <li><span>01</span>在县城开书店的第九年</li>
+          <li><span>02</span>早市上的方言课</li>
+          <li><span>03</span>一座桥的两岸生活</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORS -->
+<section class="sec" id="authors" aria-labelledby="authorsTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">05 / 创作者</div>
+        <h2 id="authorsTitle">伦埋电视创作者矩阵：多元而专业的记录者</h2>
+        <p class="sub">他们来自不同城市与行业，共同构成了伦埋电视的内容生态。点击可查看创作者档案。</p>
+      </div>
+    </div>
+    <div class="authors">
+      <article class="author-card">
+        <div class="big-avatar avatar" aria-hidden="true">陈</div>
+        <div>
+          <h3>陈叙白 <span class="tag">签约创作者</span></h3>
+          <div class="field">城市探索 / 人物访谈</div>
+          <div class="nums"><span>作品 86</span><span>粉丝 24.6 万</span><span>累计播放 1,820 万</span></div>
+          <p>纪录片导演，长期拍摄城市与人的关系。习惯用长镜头等待真实发生，作品曾入选多个独立影像展。在伦埋电视主持「城市夜行记」专题，主张把镜头放低一点，把人放在画面中央。</p>
+          <button class="link" type="button" data-author="陈叙白">查看档案 →</button>
+        </div>
+      </article>
+      <article class="author-card">
+        <div class="big-avatar avatar p2" aria-hidden="true">林</div>
+        <div>
+          <h3>林小满 <span class="tag b">美食创作</span></h3>
+          <div class="field">美食烹饪 / 实用技巧</div>
+          <div class="nums"><span>作品 132</span><span>粉丝 31.2 万</span><span>累计播放 2,460 万</span></div>
+          <p>前餐厅主厨，现为美食视频创作者。擅长把复杂的烹饪流程拆成可复制的步骤，拍摄风格干净克制。她相信一顿饭的意义不止于味道，还包括做饭的人与一起吃饭的人。</p>
+          <button class="link" type="button" data-author="林小满">查看档案 →</button>
+        </div>
+      </article>
+      <article class="author-card">
+        <div class="big-avatar avatar p3" aria-hidden="true">周</div>
+        <div>
+          <h3>周与野 <span class="tag">在地文化</span></h3>
+          <div class="field">在地文化 / 人物访谈</div>
+          <div class="nums"><span>作品 64</span><span>粉丝 18.9 万</span><span>累计播放 1,120 万</span></div>
+          <p>自由撰稿人与摄影师，关注手艺、旧物与地方记忆。拍摄前习惯做大量案头工作，成片节奏舒缓，信息密度高。她认为在地文化的价值在于细节，而不是标签。</p>
+          <button class="link" type="button" data-author="周与野">查看档案 →</button>
+        </div>
+      </article>
+      <article class="author-card">
+        <div class="big-avatar avatar p4" aria-hidden="true">苏</div>
+        <div>
+          <h3>苏晚照 <span class="tag w">技术流</span></h3>
+          <div class="field">教程干货 / 创作幕后</div>
+          <div class="nums"><span>作品 108</span><span>粉丝 27.4 万</span><span>累计播放 2,080 万</span></div>
+          <p>视频摄影师与后期指导，专注把拍摄经验转化为可学习的教程。她的视频通常附带参数表与器材清单，强调可复现。她希望更多人能低成本拍出有质感的画面。</p>
+          <button class="link" type="button" data-author="苏晚照">查看档案 →</button>
+        </div>
+      </article>
+      <article class="author-card">
+        <div class="big-avatar avatar p5" aria-hidden="true">顾</div>
+        <div>
+          <h3>顾行舟 <span class="tag">户外记录</span></h3>
+          <div class="field">户外活动 / 旅行见闻</div>
+          <div class="nums"><span>作品 72</span><span>粉丝 15.6 万</span><span>累计播放 940 万</span></div>
+          <p>户外领队出身，擅长在复杂环境中完成拍摄。他的作品强调安全与环保，路线攻略写得极其详细。他说户外影像的意义，是让没去的人也能理解自然的分量。</p>
+          <button class="link" type="button" data-author="顾行舟">查看档案 →</button>
+        </div>
+      </article>
+      <article class="author-card">
+        <div class="big-avatar avatar p6" aria-hidden="true">白</div>
+        <div>
+          <h3>白露 <span class="tag">新人推荐</span></h3>
+          <div class="field">日常记录 / 治愈影像</div>
+          <div class="nums"><span>作品 23</span><span>粉丝 4.8 万</span><span>累计播放 210 万</span></div>
+          <p>加入伦埋电视不到一年，作品以家庭日常与季节变化为主。她不追求复杂设备，用手机记录生活里被忽略的瞬间，评论区的用户常说看完会想给家里打个电话。</p>
+          <button class="link" type="button" data-author="白露">查看档案 →</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews" aria-labelledby="reviewsTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">06 / 社区口碑</div>
+        <h2 id="reviewsTitle">用户怎么说伦埋电视</h2>
+        <p class="sub">来自观众、创作者与合作企业的真实反馈，语气与关注点各不相同，共同构成平台的口碑画像。</p>
+      </div>
+    </div>
+    <div class="reviews">
+      <article class="review">
+        <div class="who"><span class="avatar" aria-hidden="true">何</span><div><b>何一川</b><br><small>普通观众 · 关注城市探索</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>第一次看「凌晨四点的批发市场」就停不下来，镜头很克制，没有煽情，但看完会重新理解城市怎么运转。这是我收藏夹里少数会反复看的视频。</p>
+      </article>
+      <article class="review">
+        <div class="who"><span class="avatar p2" aria-hidden="true">张</span><div><b>张予</b><br><small>独立创作者 · 投稿 11 次</small></div></div>
+        <div class="stars">★★★★☆</div>
+        <p>投稿反馈是真的会给建议，不是模板回复。我第一条片子被指出声音处理粗糙，按编辑意见重剪后再上，播放翻了三倍。扣一星是审核时间偶尔偏长。</p>
+      </article>
+      <article class="review">
+        <div class="who"><span class="avatar p3" aria-hidden="true">李</span><div><b>李晗</b><br><small>品牌市场负责人</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>和伦埋电视合作了一支品牌故事片。他们前期调研很细，把我们内部用了十年的老设备拍成了叙事线索，交付时还附了素材授权清单，流程很专业。</p>
+      </article>
+      <article class="review">
+        <div class="who"><span class="avatar p4" aria-hidden="true">王</span><div><b>王阿姨</b><br><small>社区居民 · 线下放映观众</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>社区放映那次我带着孙子一起看的，讲的是老街坊的事。年轻人愿意听我们讲过去，挺感动的。希望这样的活动多一点。</p>
+      </article>
+      <article class="review">
+        <div class="who"><span class="avatar p5" aria-hidden="true">赵</span><div><b>赵一鸣</b><br><small>摄影爱好者</small></div></div>
+        <div class="stars">★★★★☆</div>
+        <p>教程部分的参数写得实在，不是只讲感觉。布光那期我照着搭了一遍，确实能出效果。如果能把机位图做成可下载会更好。</p>
+      </article>
+      <article class="review">
+        <div class="who"><span class="avatar p6" aria-hidden="true">孙</span><div><b>孙禾</b><br><small>美食类新人创作者</small></div></div>
+        <div class="stars">★★★★★</div>
+        <p>新人扶持计划给到的选题库帮了大忙，我照着做了「家常菜布光」的延伸选题，第一次有视频破十万播放。社区里的讨论也比别处友善。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LOG -->
+<section class="sec" id="log" aria-labelledby="logTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">07 / 企业动态</div>
+        <h2 id="logTitle">伦埋电视企业动态与官方发布</h2>
+        <p class="sub">平台运营、内容更新与合作信息在这里按时公开，方便用户与伙伴了解伦埋电视的最新进展。</p>
+      </div>
+    </div>
+    <div class="log">
+      <div class="log-item">
+        <time>2026-11-28</time>
+        <h3>「城市夜行记」第七季上线，新增夜间声音档案</h3>
+        <p>本季共 18 条视频，首次加入环境声音独立音轨，全部支持高清下载与字幕切换，可在视频详情页申请正版授权。</p>
+      </div>
+      <div class="log-item">
+        <time>2026-11-20</time>
+        <h3>冬季创作扶持计划开放报名</h3>
+        <p>面向新加入的创作者，提供选题辅导、器材借用与首页推荐位。报名通道开放至 12 月 20 日，结果在官网公示。</p>
+      </div>
+      <div class="log-item">
+        <time>2026-11-09</time>
+        <h3>与三家城市文化机构达成内容合作</h3>
+        <p>合作涵盖地方影像档案共建与线下放映，首批共建作品将于明年一季度上线，欢迎相关机构投稿洽谈。</p>
+      </div>
+      <div class="log-item">
+        <time>2026-10-30</time>
+        <h3>社区公约更新：明确授权与署名规则</h3>
+        <p>新版公约要求所有作品标注拍摄地与授权情况，并新增举报处理时限说明，进一步保障创作者与出镜者权益。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="sec" id="partners" aria-labelledby="partnersTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">08 / 合作伙伴</div>
+        <h2 id="partnersTitle">与伦埋电视一起做内容的人</h2>
+        <p class="sub">我们与城市文化机构、影像器材品牌与本地商户保持长期合作，共同推动原创内容的持续生产。</p>
+      </div>
+    </div>
+    <div class="partners">
+      <div class="partner">城市影像档案馆<small>地方影像共建</small></div>
+      <div class="partner">拾光器材<small>拍摄设备支持</small></div>
+      <div class="partner">河岸书店<small>线下放映场地</small></div>
+      <div class="partner">慢煮咖啡<small>创作者沙龙</small></div>
+      <div class="partner">山行户外<small>户外拍摄保障</small></div>
+      <div class="partner">木作工坊<small>手艺专题共创</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" id="cta" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="ctaTitle">把你的影像，交给伦埋电视</h2>
+        <p>无论你是第一次拍摄的新人，还是有成熟作品的创作者，这里都有对应的入口。上传作品、报名大赛、参与专题共创，或者只是把喜欢的视频分享出去，都是对这个内容生态的支持。</p>
+      </div>
+      <div class="ops" style="margin:0">
+        <button class="btn btn-primary" type="button" id="submitBtn2">立即投稿</button>
+        <button class="btn btn-ghost" type="button" data-share="伦埋电视官网">分享官网</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="section-no">09 / 帮助</div>
+        <h2 id="faqTitle">伦埋电视常见问题</h2>
+        <p class="sub">关于投稿、授权、合作与社区规则的说明，点击问题展开答案。</p>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <details>
+        <summary>投稿需要具备什么条件？</summary>
+        <p>年满 18 周岁，拥有作品完整版权或清晰授权即可投稿。题材不限，但需保证画面清晰、声音可辨。新人可先投短片或生活记录，审核通过后会获得选题建议。</p>
+      </details>
+      <details>
+        <summary>伦埋电视对画质有什么要求？</summary>
+        <p>建议 1080P 及以上，横竖屏均可。平台支持高清与 4K 播放，上传原始文件有助于保留色彩细节。手机拍摄的作品只要稳定、曝光准确同样受欢迎。</p>
+      </details>
+      <details>
+        <summary>作品版权归谁？</summary>
+        <p>版权归创作者所有。伦埋电视仅在授权范围内进行展示与推荐，商业使用需另行签署协议。官网会在作品页标注授权状态，便于合作方查询。</p>
+      </details>
+      <details>
+        <summary>如何参加冬季创作大赛？</summary>
+        <p>在投稿页选择「大赛投稿」标签，填写作品信息即可。评审由编辑团队与社区投票共同构成，结果在官网公示。大赛不收取任何费用。</p>
+      </details>
+      <details>
+        <summary>企业合作可以定制内容吗？</summary>
+        <p>可以。我们提供品牌故事片、产品纪实、员工访谈与线下放映等形式。合作前会有一次需求沟通，确认拍摄范围、周期与预算后签订合同。</p>
+      </details>
+      <details>
+        <summary>视频可以下载吗？</summary>
+        <p>部分作品开放正版下载，供学习与内部放映使用，需在详情页提交申请。下载文件保留作者署名，不得二次剪辑或商用。</p>
+      </details>
+      <details>
+        <summary>如何举报不当内容？</summary>
+        <p>在视频页点击举报按钮填写原因，或通过页面底部的联系邮箱反馈。我们承诺在三个工作日内完成初步核实，并向举报人同步处理结果。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="margin-bottom:12px">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 5.5l10 6.5-10 6.5z" fill="#57e0c2"/></svg>
+          </span>
+          <span class="brand-name">伦埋电视<small>LUNMAI TV</small></span>
+        </div>
+        <p>伦埋电视官方网站 · 原创高清视频品牌。我们深耕城市影像与生活记录，持续运营创作者社区，为用户提供值得信赖的精品内容。</p>
+      </div>
+      <div>
+        <h4>内容</h4>
+        <ul>
+          <li><a href="#featured">焦点内容</a></li>
+          <li><a href="#videos">精品视频</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#authors">创作者矩阵</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <ul>
+          <li><a href="#about">品牌解析</a></li>
+          <li><a href="#log">企业动态</a></li>
+          <li><a href="#partners">合作品牌</a></li>
+          <li><a href="#faq">帮助中心</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>合作邮箱：partner@lunmaitv.example</li>
+          <li>投稿咨询：creator@lunmaitv.example</li>
+          <li>办公地址：城西创意园 3 号楼</li>
+          <li><a href="#cta">投稿与报名入口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 伦埋电视 官方网站 · 版权所有 · 持续运营中</span>
+      <span>内容备案号：影备字 2026-118 号 · 社区公约 · 隐私说明</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" type="button" id="modalClose" aria-label="关闭">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+  }
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', function(){
+    var on = panel.classList.toggle('on');
+    burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    burger.textContent = on ? '×' : '☰';
+  });
+  panel.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      panel.classList.remove('on');
+      burger.textContent = '☰';
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* search feedback */
+  var input = document.getElementById('searchInput');
+  var feedback = document.getElementById('searchFeedback');
+  var titles = [
+    '凌晨四点的批发市场，醒得最早的人',
+    '对话手艺人老许：一把椅子的四十七道工序',
+    '手机拍出电影感：五个立刻能用的运镜',
+    '沿着河堤走二十公里，我看见了另一座城',
+    '把家常菜拍成纪录片的布光方案',
+    '社区放映员老韩：我放了三十年电影',
+    '一城一昼夜：镜头下的十二小时',
+    '旧书店与它的守夜人'
+  ];
+  input.addEventListener('input', function(){
+    var v = input.value.trim();
+    if(!v){ feedback.classList.remove('on'); return; }
+    var hits = titles.filter(function(t){ return t.indexOf(v) > -1; });
+    feedback.innerHTML = hits.length
+      ? '在伦埋电视找到 <b>' + hits.length + '</b> 条相关视频：<br>' + hits.slice(0,3).map(function(h){ return '· ' + h; }).join('<br>')
+      : '暂未匹配到内容，试试「城市」「布光」「访谈」，或直接 <b>投稿</b> 补充。';
+    feedback.classList.add('on');
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search')) feedback.classList.remove('on');
+  });
+
+  /* like */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-base'),10);
+      var span = btn.querySelector('span');
+      var on = btn.classList.toggle('on');
+      span.textContent = (on ? base + 1 : base).toLocaleString('en-US');
+      showToast(on ? '已点赞，感谢支持原创内容' : '已取消点赞');
+    });
+  });
+
+  /* fav */
+  document.querySelectorAll('[data-fav]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-base'),10);
+      var span = btn.querySelector('span');
+      var on = btn.classList.toggle('on');
+      span.textContent = (on ? base + 1 : base).toLocaleString('en-US');
+      btn.firstChild.nodeValue = on ? '★ 已收藏 ' : '☆ 收藏 ';
+      showToast(on ? '已收藏到我的片单' : '已取消收藏');
+    });
+  });
+
+  /* filter */
+  document.querySelectorAll('[data-filter]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-filter]').forEach(function(b){ b.classList.remove('on'); });
+      btn.classList.add('on');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('#videoList .vitem').forEach(function(item){
+        var ok = (f === 'all' || item.getAttribute('data-tag') === f);
+        item.style.display = ok ? '' : 'none';
+      });
+    });
+  });
+
+  /* modal */
+  var mask = document.getElementById('modalMask');
+  var content = document.getElementById('modalContent');
+  function openModal(html){
+    content.innerHTML = html;
+    mask.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    mask.classList.remove('on');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* comment */
+  document.querySelectorAll('[data-comment]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = btn.getAttribute('data-comment');
+      openModal(
+        '<h3>评论 · ' + t + '</h3>' +
+        '<p>伦埋电视社区鼓励具体、友善的讨论。你可以写下对画面、声音或叙事的观察。</p>' +
+        '<div class="field-row"><textarea rows="4" placeholder="写下你的评论…"></textarea>' +
+        '<button class="btn btn-primary" type="button" id="sendComment">发布评论</button></div>'
+      );
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.id === 'sendComment'){
+      closeModal();
+      showToast('评论已提交，将在审核通过后展示');
+    }
+  });
+
+  /* share */
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-share');
+      openModal(
+        '<h3>分享 · ' + name + '</h3>' +
+        '<p>把喜欢的内容分享给朋友，让更多人看见真实的影像。</p>' +
+        '<div class="ops" style="margin-top:16px">' +
+        '<button class="btn btn-ghost" type="button" data-copied>复制链接</button>' +
+        '<button class="btn btn-ghost" type="button" data-copied>分享到微信</button>' +
+        '<button class="btn btn-ghost" type="button" data-copied>分享到微博</button>' +
+        '</div>'
+      );
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(e.target.hasAttribute && e.target.hasAttribute('data-copied')){
+      var link = 'https://lunmaitv.example/video';
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){ showToast('链接已复制'); }, function(){ showToast('已生成分享卡片'); });
+      } else {
+        showToast('已生成分享卡片');
+      }
+      closeModal();
+    }
+  });
+
+  /* author */
+  var authorInfo = {
+    '陈叙白': '纪录片导演，伦埋电视签约创作者，主持「城市夜行记」专题。代表作《一城一昼夜》《凌晨四点的批发市场》。合作请联系官方客服。',
+    '林小满': '前餐厅主厨，美食视频创作者。擅长把复杂流程拆成可复制步骤，代表作《深夜面馆的第七年》《把家常菜拍成纪录片》。',
+    '周与野': '自由撰稿人与摄影师，关注手艺与地方记忆。代表作《旧书店与它的守夜人》《对话手艺人老许》。',
+    '苏晚照': '视频摄影师与后期指导，专注教程与创作幕后。代表作《手机拍出电影感》《雨天菜市场拍摄手记》。',
+    '顾行舟': '户外领队出身的记录者，强调安全与环保。代表作《沿着河堤走二十公里》《三十岁的第一次露营》。',
+    '白露': '新人创作者，用手机记录日常与季节变化。代表作《家里的四季》《给外婆打电话的那天》。'
+  };
+  document.querySelectorAll('[data-author]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.getAttribute('data-author');
+      openModal('<h3>' + n + ' · 创作者档案</h3><p>' + (authorInfo[n] || '') + '</p><p style="color:#57e0c2">伦埋电视认证 · 原创正版内容创作者</p>');
+    });
+  });
+
+  /* submit */
+  function openSubmit(){
+    openModal(
+      '<h3>投稿与报名</h3>' +
+      '<p>填写作品信息，伦埋电视编辑团队会在五个工作日内给出反馈。大赛投稿请在标题注明「大赛」。</p>' +
+      '<div class="field-row">' +
+      '<input type="text" placeholder="作品标题">' +
+      '<input type="text" placeholder="联系方式（邮箱或手机）">' +
+      '<textarea rows="3" placeholder="作品简介与创作背景…"></textarea>' +
+      '<button class="btn btn-primary" type="button" id="sendSubmit">提交</button>' +
+      '</div>'
+    );
+  }
+  document.getElementById('submitBtn').addEventListener('click', openSubmit);
+  document.getElementById('submitBtn2').addEventListener('click', openSubmit);
+  document.addEventListener('click', function(e){
+    if(e.target.id === 'sendSubmit'){
+      closeModal();
+      showToast('投稿已收到，我们会在五个工作日内回复');
+    }
+  });
+
+  /* counters */
+  var counters = document.querySelectorAll('[data-count]');
+  var counted = false;
+  function runCounters(){
+    if(counted) return;
+    counted = true;
+    counters.forEach(function(el){
+      var target = parseInt(el.getAttribute('data-count'),10);
+      var start = null;
+      function step(ts){
+        if(!start) start = ts;
+        var p = Math.min((ts - start) / 1200, 1);
+        el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
+        if(p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  var statBox = document.querySelector('.stats');
+  if('IntersectionObserver' in window && statBox){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if(en.isIntersecting) runCounters(); });
+    }, {threshold:.4});
+    io.observe(statBox);
+  } else {
+    runCounters();
+  }
+
+  /* to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('on', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+        </html>
